@@ -1,55 +1,29 @@
-# Toshiba Chromebook Linux Conversion
+# Toshiba Chromebook: Linux Conversion (Swanky)
 
-## Project Summary
-This project involved converting an end-of-life Toshiba Chromebook from
-ChromeOS to Linux. The goal was to repurpose unsupported hardware and gain
-hands-on experience working with firmware restrictions, boot behavior, and
-Linux on low-resource systems.
-
----
+This project was about rescuing a Toshiba Chromebook 2 that had become a "paperweight" due to software limitations.
+## The Problem
+Even though the hardware worked fine, ChromeOS was no longer supported. Because the browser couldn't be updated, most modern websites wouldn't load properly or would throw security errors. I wanted to bypass the firmware restrictions to install a modern Linux OS and make the hardware useful again.
 
 ## Hardware & Constraints
-- Toshiba Chromebook 2 (Swanky board, circa 2014)
-- Intel Bay Trail CPU
-- 2 GB RAM
-- 16 GB internal eMMC storage
-- ChromeOS no longer supported on this device
-
-Due to the limited memory, storage, and Chromebook firmware restrictions,
-this was not a straightforward Linux install.
-
----
+- **Device:** Toshiba Chromebook 2 (Swanky, 2014)
+- **Specs:** Intel Bay Trail CPU, 2GB RAM, 16GB eMMC
+- **Status:** End-of-Life (No official updates)
 
 ## What I Did
-- Opened the device and disabled Chromebook firmware write protection
-- Installed custom firmware to allow booting a non-ChromeOS operating system
-- Chose and installed **Lubuntu** because the device only has 2 GB of RAM and
-  16 GB of internal storage
--  Worked through post-install issues related to boot behavior, system
-  stability, and browser sandboxing
+- **Hardware Modification:** Disassembled the device to disable physical write-protection.
+- **Firmware Flash:** Installed custom UEFI firmware (MrChromebox) to allow booting a standard OS.
+- **OS Deployment:** Installed **Lubuntu** to maximize the limited 2GB of RAM and 16GB of storage.
+- **Post-Install Tuning:** Resolved boot behavior issues and optimized background processes for low-memory stability.
 
----
+## The "Copper Sticker" Wall
+Standard guides suggest that removing the physical Write-Protect (WP) screw is enough to unlock the firmware. In my case, WP remained enabled even after the screw was gone and the motherboard shield was insulated. 
 
-## Outcome
-The Chromebook now runs Linux reliably for learning and basic lab use.
-Performance is limited by the hardware, but the system is stable and usable
-given the constraints of the device.
+**The Discovery:** I found a copper sticker around the screw hole that was still completing the circuit and maintaining the write-protect ground. I had to manually remove the copper sticker with a toothpick to break the connection. Once cleared, the firmware flash was successful.
 
----
+## What I Learned
+- **Physical Troubleshooting:** I learned that hardware "switches" aren't always just screws; conductive stickers or grounding points can maintain a state even when a component is removed.
+- **Resource Constraints:** Working with 2GB of RAM showed me exactly how much impact browser sandboxing and background services have on system snappiness.
+- **Legacy Support:** Repurposing "unsupported" hardware is possible, but it requires understanding the bootloader/firmware layer before you even touch the OS.
 
-## Key Takeaways
-- Chromebook write protection is not always resolved by screw removal alone
-- Some models use conductive grounding that can keep write protection enabled
-- Low-RAM systems make browser sandboxing and background processes much more
-  noticeable
-- Firmware-level issues often require physical inspection, not just software
-  changes
-
----
-
-## Why This Project Matters
-This project provided practical experience with:
-- Hardware disassembly and inspection
-- Firmware and bootloader limitations
-- Linux installation on unsupported hardware
-- Troubleshooting outside of step-by-step documentation
+## Current Status
+The project was successful. By replacing the locked-down ChromeOS with a lightweight Linux environment, the device can once again browse the modern web and serve as a stable terminal for lab testing. It went from an unsupported "paperweight" to a functional secondary machine.
